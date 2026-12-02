@@ -9,9 +9,6 @@
   Минималистичный музыкальный плеер для Windows с поддержкой локальной библиотеки, плейлистов и нескольких режимов интерфейса.
 
   <p>
-    <a href="https://github.com/anarbot66/niyin-music-player/actions/workflows/build.yml">
-      <img src="https://github.com/anarbot66/niyin-music-player/actions/workflows/build.yml/badge.svg" alt="Сборка" />
-    </a>
     <img src="https://img.shields.io/badge/платформа-Windows-0078D4?style=flat-square&logo=windows" />
     <img src="https://img.shields.io/badge/Tauri-2-FFC131?style=flat-square&logo=tauri&logoColor=white" />
     <img src="https://img.shields.io/badge/React-TypeScript-3178C6?style=flat-square&logo=react" />
