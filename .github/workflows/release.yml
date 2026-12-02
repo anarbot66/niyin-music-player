@@ -8,29 +8,11 @@ permissions:
 
 jobs:
   build:
-    name: Build (${{ matrix.platform }})
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - platform: windows-latest
-            args: ""
-          - platform: ubuntu-22.04
-            args: ""
-          - platform: macos-latest
-            args: "--target aarch64-apple-darwin"
-          - platform: macos-latest
-            args: "--target x86_64-apple-darwin"
-    runs-on: ${{ matrix.platform }}
+    name: Build (Windows)
+    runs-on: windows-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v7
-
-      - name: Install Linux dependencies
-        if: matrix.platform == 'ubuntu-22.04'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils libfuse2 file
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -40,8 +22,6 @@ jobs:
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - name: Install frontend dependencies
         run: npm ci
@@ -75,15 +55,15 @@ jobs:
             Скачайте установщик для своей системы из списка файлов ниже:
 
             - **Windows:** `.exe` (рекомендуемый вариант) или `.msi`.
-            - **macOS:** `.dmg`; выберите сборку для Apple Silicon или Intel.
-            - **Linux:** `.AppImage`, `.deb` или `.rpm`.
 
-            Сборки пока не подписаны сертификатами разработчика. Windows или macOS могут показать предупреждение при первом запуске.
+            Сборка пока не подписана сертификатом разработчика, поэтому Windows может показать предупреждение при первом запуске.
+
+            Сборки для Linux и macOS появятся позже.
           releaseCommitish: ${{ github.sha }}
           releaseDraft: true
           prerelease: false
           uploadUpdaterJson: false
-          args: ${{ matrix.args }}
+          args: ""
 
   publish:
     name: Publish release
