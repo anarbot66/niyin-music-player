@@ -1,5 +1,7 @@
 # Niyin Music
 
+[![Build](https://github.com/anarbot66/niyin-music-player/actions/workflows/build.yml/badge.svg)](https://github.com/anarbot66/niyin-music-player/actions/workflows/build.yml)
+
 **A desktop music player built around your own music library.** Niyin Music brings playlists, listening history, and a focused player experience together in a polished Windows desktop app.
 
 > Portfolio project — built with Tauri 2, React, TypeScript, and Rust.
@@ -12,10 +14,6 @@
 - Switch between full, compact, and iPod-inspired player layouts.
 - Choose light or dark appearance, sorting, and startup preferences.
 - Keep your library and preferences on your device.
-
-## Screenshots
-
-Add screenshots or a short demo GIF here to showcase the player in action.
 
 ## Getting started
 
@@ -54,3 +52,4 @@ Niyin Music plays files from folders you select. Your library state and preferen
 ## License
 
 No open-source license has been selected yet. All rights are reserved unless the project owner adds a license.
+
