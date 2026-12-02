@@ -60,18 +60,9 @@ jobs:
 
             Сборки для Linux и macOS появятся позже.
           releaseCommitish: ${{ github.sha }}
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
           uploadUpdaterJson: false
           args: ""
 
-  publish:
-    name: Publish release
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Publish installers
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release edit v0.1.0 --draft=false --latest
 
