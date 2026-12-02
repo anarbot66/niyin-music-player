@@ -2,54 +2,64 @@
 
 [![Build](https://github.com/anarbot66/niyin-music-player/actions/workflows/build.yml/badge.svg)](https://github.com/anarbot66/niyin-music-player/actions/workflows/build.yml)
 
-**A desktop music player built around your own music library.** Niyin Music brings playlists, listening history, and a focused player experience together in a polished Windows desktop app.
+**Ваша музыка — в простом и аккуратном плеере.** Niyin Music помогает слушать локальную коллекцию, собирать плейлисты и быстро переключать внешний вид приложения. Без аккаунта и загрузки музыкальной библиотеки в облако.
 
-> Portfolio project — built with Tauri 2, React, TypeScript, and Rust.
+> Портфолио-проект на React, TypeScript, Tauri 2 и Rust.
 
-## Features
+## Почему Niyin Music
 
-- Scan and play audio files from folders on your computer.
-- Create and rename playlists, choose cover art, and share playlists as `.niyin` archives.
-- Keep favorites and a listening history close at hand.
-- Switch between full, compact, and iPod-inspired player layouts.
-- Choose light or dark appearance, sorting, and startup preferences.
-- Keep your library and preferences on your device.
+- **Просто начать:** выберите папку с музыкой — Niyin просканирует её и запомнит источник для следующих запусков.
+- **Плейлисты можно передавать:** импортируйте и экспортируйте `.niyin`-архивы с названием, обложкой, списком и аудиофайлами треков.
+- **Три режима интерфейса:** полный плеер с библиотекой, компактное окно с треками и плейлистами или режим «iPod» с обложкой, информацией о треке, управлением и небольшим списком песен.
+- **Всё для личной коллекции:** избранное, история прослушиваний, сортировка треков и собственные обложки плейлистов.
+- **Под ваш стиль:** светлая и тёмная темы, плавные анимации и шрифт Inter.
+- **Музыка остаётся на устройстве:** приложение работает с выбранными локальными файлами.
 
-## Getting started
+## Скачать для Windows
 
-### Requirements
+Последняя версия — **[Niyin Music v0.1.0](https://github.com/anarbot66/niyin-music-player/releases/tag/v0.1.0)**.
 
-- Node.js 22 or later with npm
-- Rust stable toolchain
-- Tauri 2 prerequisites for your operating system. On Windows, install Microsoft C++ Build Tools and WebView2.
+- [Скачать `.exe` — рекомендуемый установщик](https://github.com/anarbot66/niyin-music-player/releases/download/v0.1.0/Niyin.Music_0.1.0_x64-setup.exe)
+- [Скачать `.msi`](https://github.com/anarbot66/niyin-music-player/releases/download/v0.1.0/Niyin.Music_0.1.0_x64_en-US.msi)
 
-### Run in development
+Установщик пока не подписан сертификатом разработчика, поэтому Windows может показать предупреждение при первом запуске. Сборки для Linux и macOS появятся позже.
+
+## Технологии
+
+- **Интерфейс:** React, TypeScript, Vite
+- **Настольная оболочка:** Tauri 2 и Rust
+- **Состояние приложения:** Zustand
+- **Шрифт:** Inter
+
+## Запуск из исходников
+
+### Требования
+
+- Node.js 22 или новее и npm
+- Стабильный Rust toolchain
+- Системные зависимости Tauri для вашей ОС. Для Windows нужны Microsoft C++ Build Tools и WebView2.
+
+### Разработка
 
 ```bash
 npm ci
 npm run tauri -- dev
 ```
 
-### Build
+### Сборка
 
 ```bash
 npm run build
 npm run tauri -- build
 ```
 
-The frontend build is also available on its own with `npm run dev` and `npm run build`.
+## Структура проекта
 
-## Project structure
+- `src/` — интерфейс на React и TypeScript
+- `src-tauri/` — оболочка Tauri и код на Rust
+- `public/` — статические ресурсы
 
-- `src/` — React and TypeScript application
-- `src-tauri/` — Tauri desktop shell and Rust code
-- `public/` — static frontend assets
+## Лицензия
 
-## Privacy
-
-Niyin Music plays files from folders you select. Your library state and preferences are stored locally by the app. Playlist archives are created when you choose to export them.
-
-## License
-
-No open-source license has been selected yet. All rights are reserved unless the project owner adds a license.
+Для проекта пока не выбрана открытая лицензия. Все права защищены, пока владелец проекта не добавит лицензию.
 
