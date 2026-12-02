@@ -39,6 +39,8 @@ npm run build
 npm run tauri -- build
 ```
 
+The frontend build is also available on its own with `npm run dev` and `npm run build`.
+
 ## Project structure
 
 - `src/` — React and TypeScript application
