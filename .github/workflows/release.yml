@@ -1,0 +1,97 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: ""
+          - platform: ubuntu-22.04
+            args: ""
+          - platform: macos-latest
+            args: "--target aarch64-apple-darwin"
+          - platform: macos-latest
+            args: "--target x86_64-apple-darwin"
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils libfuse2 file
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build and attach installers
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: Niyin Music v__VERSION__
+          releaseBody: |
+            # Niyin Music — музыка в своём ритме
+
+            Niyin Music — простой настольный плеер для вашей личной музыкальной коллекции. Добавьте папку с музыкой и слушайте её в аккуратном приложении, которое не требует аккаунта и хранит библиотеку на вашем устройстве.
+
+            ## Почему Niyin Music
+
+            - **Просто начать:** выберите папку с музыкой — приложение просканирует треки и сохранит источник для следующих запусков.
+            - **Плейлисты можно забрать с собой:** импортируйте или экспортируйте файл `.niyin`. Архив включает название, обложку, список и аудиофайлы треков, чтобы передать плейлист другому пользователю Niyin Music.
+            - **Три режима внешнего вида:** полный интерфейс с библиотекой, компактное окно с треками и плейлистами или режим «iPod» — обложка, информация о песне, управление воспроизведением и небольшой список треков.
+            - **Всё нужное для повседневного прослушивания:** избранное, история, обложки плейлистов, сортировка треков, светлая и тёмная темы.
+            - **Музыка остаётся вашей:** приложение работает с файлами на устройстве, без загрузки вашей коллекции в облако.
+
+            ## Технологии
+
+            Интерфейс создан на React и TypeScript, сборка — Vite, настольная оболочка — Tauri 2 и Rust. Для оформления используется шрифт Inter.
+
+            ## Установка
+
+            Скачайте установщик для своей системы из списка файлов ниже:
+
+            - **Windows:** `.exe` (рекомендуемый вариант) или `.msi`.
+            - **macOS:** `.dmg`; выберите сборку для Apple Silicon или Intel.
+            - **Linux:** `.AppImage`, `.deb` или `.rpm`.
+
+            Сборки пока не подписаны сертификатами разработчика. Windows или macOS могут показать предупреждение при первом запуске.
+          releaseCommitish: ${{ github.sha }}
+          releaseDraft: true
+          prerelease: false
+          uploadUpdaterJson: false
+          args: ${{ matrix.args }}
+
+  publish:
+    name: Publish release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release edit v0.1.0 --draft=false --latest
+
